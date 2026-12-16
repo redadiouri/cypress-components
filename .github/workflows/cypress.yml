@@ -14,3 +14,12 @@ jobs:
         uses: cypress-io/github-action@v7
         with:
           browser: chrome
+
+      - name: Notification Discord
+        if: always()
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          curl -fsS -H "Content-Type: application/json" \
+          -d "{\"content\":\"Build Cypress terminé après un push : ${{ job.status }} - Rapport : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+          "$DISCORD_WEBHOOK"
