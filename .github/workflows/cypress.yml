@@ -1,0 +1,16 @@
+name: Tests Cypress
+
+on: push
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperation du projet
+        uses: actions/checkout@v6
+
+      - name: Execution des tests Cypress
+        uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
